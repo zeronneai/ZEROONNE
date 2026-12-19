@@ -1,8 +1,8 @@
 name: Build, Prerender & Deploy to Vercel
 
+# Vercel now deploys automatically from GitHub on every push to main.
+# This workflow stays as a manual fallback only.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
