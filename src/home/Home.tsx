@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import BuilderDemo, { EXAMPLES } from './BuilderDemo';
+import ScrollHero from './ScrollHero';
+import NadimVideos from './NadimVideos';
 import { SCREENS } from './StoryScreens';
 import LeadForm from './LeadForm';
 import './home.css';
@@ -157,6 +159,7 @@ export default function Home() {
           <a href="/" className="sw-brand"><img src={LOGO} alt="Primo Studio" />Primo Studio</a>
           <nav className="sw-links">
             <a href="#inside">What's inside</a>
+            <a href="#videos">Videos</a>
             <a href="#upgrades">Upgrades</a>
             <a href="#work">Work</a>
             <a href="#faq">FAQ</a>
@@ -166,19 +169,18 @@ export default function Home() {
         </div>
       </div>
 
-      {/* hero */}
-      <header className="sw-hero sw-wrap">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="chip glass">
-          <span className="chip-dot" /> Super Websites · Built in El Paso
-        </motion.div>
-        <motion.h1 className="sw-h1" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.08, ease: [0.2, 0.8, 0.2, 1] }}>
-          Not a website.<br />A <span className="grad">Super Website.</span>
-        </motion.h1>
-        <motion.p className="sw-sub" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.18 }}>
-          An AI-powered website that brings you customers, answers them 24/7, books the appointment and shows you every number. We build it, run it and keep making it better.
-        </motion.p>
+      {/* hero que se arma con el scroll */}
+      <ScrollHero onOpen={() => open('Scroll hero button')} />
 
-        <motion.form className="sw-prompt glass" onSubmit={(e) => { e.preventDefault(); build(); }} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.28 }}>
+      {/* demo interactivo */}
+      <section className="sw-hero sw-try sw-wrap" id="try">
+        <motion.div className="center" {...reveal}>
+          <div className="sw-eyebrow">Try it live</div>
+          <h2 className="sw-h2">Type your business. Watch it build.</h2>
+          <p className="sw-lede">A taste of what we make for you, in about six seconds.</p>
+        </motion.div>
+
+        <motion.form className="sw-prompt glass" onSubmit={(e) => { e.preventDefault(); build(); }} {...reveal}>
           <span className="sw-prompt-lead">I run</span>
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={placeholder || 'your business'} aria-label="Describe your business" />
           <button className="btn btn-primary" type="submit">See my Super Website ✦</button>
@@ -199,7 +201,7 @@ export default function Home() {
             </motion.div>
           )}
         </AnimatePresence>
-      </header>
+      </section>
 
       {/* confianza */}
       <section className="sw-trust sw-wrap">
@@ -233,6 +235,8 @@ export default function Home() {
       </section>
 
       <Story />
+
+      <NadimVideos onOpen={() => open('Videos section button')} />
 
       {/* upgrades */}
       <section className="sw-sec sw-wrap" id="upgrades">
