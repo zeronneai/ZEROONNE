@@ -5,6 +5,7 @@ import BuilderDemo, { EXAMPLES } from './BuilderDemo';
 import BuildHero from './BuildHero';
 import NadimVideos from './NadimVideos';
 import useReveal from './useReveal';
+import DataFlow from './DataFlow';
 import { SCREENS } from './StoryScreens';
 import LeadForm from './LeadForm';
 import './home.css';
@@ -168,6 +169,7 @@ export default function Home() {
           <a href="/" className="sw-brand"><img src={LOGO} alt="Primo Studio" />Primo Studio</a>
           <nav className="sw-links">
             <a href="#inside">What's inside</a>
+            <a href="#portal">Portal</a>
             <a href="#videos">Videos</a>
             <a href="#upgrades">Upgrades</a>
             <a href="#work">Work</a>
@@ -236,6 +238,8 @@ export default function Home() {
       </section>
 
       <Story />
+
+      <DataFlow onOpen={() => open('Portal section button')} />
 
       <NadimVideos onOpen={() => open('Videos section button')} />
 
