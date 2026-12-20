@@ -323,7 +323,7 @@
 .bh-piece:has(.bh-title) .bh-note { bottom: calc(100% + 4px); }
 .bh-navnote { position: absolute; top: 92px; left: 50%; }
 .bh-navnote .bh-note { bottom: auto; top: 0; }
-.bh-chatnote { position: absolute; right: 96px; bottom: 44px; }
+.bh-chatnote { position: absolute; right: 226px; bottom: 150px; }
 .bh-chatnote .bh-note { left: auto; right: 0; bottom: 0; transform: translateX(8px); }
 .bh-chatnote .bh-note.show { transform: none; }
 .bh-chatnote .bh-note::after { content: '→'; font-size: 18px; }
@@ -334,7 +334,7 @@
   .bh-found { font-size: 11.5px; }
   .bh-btns { flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; margin-left: auto; margin-right: auto; }
   .bh-note { font-size: 12px; }
-  .bh-chatnote { right: 90px; bottom: 40px; }
+  .bh-chatnote { right: 112px; bottom: 70px; }
   .bh-chatnote .bh-note { font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .bh-piece, .bh-note, .sw-nav { transition: none; filter: none; } }

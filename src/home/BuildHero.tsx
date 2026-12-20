@@ -8,7 +8,7 @@ export const STEPS = [
   { k: 'btn', why: 'One clear next step' },
   { k: 'proof', why: 'Proof before they even ask' },
   { k: 'found', why: 'So Google and AI recommend you' },
-  { k: 'chat', why: 'One tap to talk to you, English or Spanish' },
+  { k: 'chat', why: 'Meet Primo, your AI agent. Tap him' },
 ] as const;
 
 const PROOF = ['El Toro Law', 'Torque Performance', 'Brenda Jazmín'];
