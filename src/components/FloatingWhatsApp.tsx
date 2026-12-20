@@ -19,7 +19,8 @@ export default function FloatingWhatsApp() {
     }
     setVisible(false);
     const check = () => {
-      if (window.scrollY > window.innerHeight * 0.85) setVisible(true);
+      // on the home page the hero turns the chat on as one of the pieces it builds
+      setVisible(document.body.dataset.chat === 'on');
     };
     window.addEventListener('scroll', check, { passive: true });
     check();

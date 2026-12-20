@@ -123,6 +123,7 @@ export default function Home() {
   const [runKey, setRunKey] = useState(0);
   const [built, setBuilt] = useState(false);
   const [modal, setModal] = useState<null | { entry: string; biz: string }>(null);
+  const [heroStep, setHeroStep] = useState(0);
   const placeholder = useTypewriter(EXAMPLES, input === '');
 
   const build = (value?: string) => {
@@ -154,7 +155,7 @@ export default function Home() {
       <div className="sw-grain" aria-hidden />
 
       {/* nav */}
-      <div className="sw-nav">
+      <div className={`sw-nav ${heroStep === 0 ? 'is-hidden' : ''} ${heroStep === 1 ? 'is-new' : ''}`}>
         <div className="sw-nav-in glass">
           <a href="/" className="sw-brand"><img src={LOGO} alt="Primo Studio" />Primo Studio</a>
           <nav className="sw-links">
@@ -170,7 +171,7 @@ export default function Home() {
       </div>
 
       {/* hero que se arma con el scroll */}
-      <BuildHero onOpen={() => open('Hero: yes, build mine')} />
+      <BuildHero onOpen={() => open('Hero button')} onStep={setHeroStep} />
 
       {/* demo interactivo */}
       <section className="sw-hero sw-try sw-wrap" id="try">
@@ -319,6 +320,9 @@ export default function Home() {
             <div className="sw-eyebrow">Get started</div>
             <h2 className="sw-h2">Let's build your Super Website.</h2>
             <p className="sw-lede">Tell us about your business. We'll come back with a plan for your Super Website on a free strategy call.</p>
+            <div className="sw-final-vid">
+              <video src="/media/super-website.mp4" poster="/media/super-website.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="A Super Website assembling itself" />
+            </div>
           </div>
           <LeadForm entryPoint="Final section form" />
         </motion.div>
