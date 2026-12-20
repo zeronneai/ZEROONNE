@@ -13,8 +13,8 @@
 .primo-screen { position: absolute; left: 22.3%; top: 22.3%; width: 55.2%; height: 24%; border-radius: 44% 44% 40% 40% / 50% 50% 46% 46%; background: radial-gradient(ellipse at 50% 40%, #1c3a4c 0%, #142b3a 55%, #0f2230 100%); -webkit-mask-image: radial-gradient(ellipse at center, #000 74%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 74%, transparent 100%); overflow: hidden; }
 .primo-screen::after { content: ''; position: absolute; left: 8%; top: 6%; width: 38%; height: 30%; border-radius: 50%; background: linear-gradient(160deg, rgba(255,255,255,.16), transparent 70%); transform: rotate(-12deg); pointer-events: none; }
 .pf { position: absolute; inset: 6% 5%; width: 90%; height: 88%; overflow: visible; }
-.pf-in { animation: pf-pop .22s ease-out; transition: transform .25s ease-out; }
-@keyframes pf-pop { from { opacity: .2; } }
+.pf-in { animation: pf-pop .12s ease-out; transition: transform .25s ease-out; }
+@keyframes pf-pop { from { opacity: .7; } }
 .pf-dots circle { animation: pf-dot 1s ease-in-out infinite; }
 .pf-dots circle:nth-child(2) { animation-delay: .15s; } .pf-dots circle:nth-child(3) { animation-delay: .3s; }
 @keyframes pf-dot { 50% { opacity: .2; transform: translateY(-4px); } }

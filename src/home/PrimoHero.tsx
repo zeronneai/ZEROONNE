@@ -11,12 +11,12 @@ type Chip = { label: string; go?: string; to?: string };
 type Step = { say: string; mood: Mood; chips: Chip[] };
 
 const FLOW: Record<string, Step> = {
-  start: { say: "Hey! I'm Primo, your AI agent. Quick question: does your website bring you customers while you sleep?", mood: 'happy', chips: [{ label: 'Not really', go: 'no' }, { label: 'Yes, it does', go: 'yes' }, { label: "I don't have one", go: 'none' }] },
-  no: { say: "Most don't. They look nice and just wait. Want to see what yours is missing, or should we fix it?", mood: 'surprised', chips: [{ label: "Show me what's missing", to: '#inside' }, { label: 'Fix mine', go: 'lead' }] },
-  yes: { say: 'Love that. Can you also see every lead, sale and click in one place, with an AI reading it every day?', mood: 'charts', chips: [{ label: 'Show me that', to: '#portal' }, { label: "Let's talk", go: 'lead' }] },
-  none: { say: 'Perfect timing. I can be your first employee. Want to see one built in 6 seconds?', mood: 'wink', chips: [{ label: 'Show me', to: '#try' }, { label: 'Build mine', go: 'lead' }] },
-  lead: { say: "Easy. Tell me who you are and the team will plan your Super Website with you. It's free.", mood: 'happy', chips: [] },
-  done: { say: "You're in! The team will reach out very soon. In the meantime, take a look around.", mood: 'love', chips: [{ label: "What's inside", to: '#inside' }, { label: 'See the portal', to: '#portal' }] },
+  start: { say: "Hi! I'm Primo. Does your website get you customers while you sleep?", mood: 'happy', chips: [{ label: 'Not really', go: 'no' }, { label: 'Yes', go: 'yes' }, { label: "I don't have one", go: 'none' }] },
+  no: { say: "Let's fix that. Want to see how?", mood: 'surprised', chips: [{ label: 'Show me', to: '#inside' }, { label: 'Talk to the team', go: 'lead' }] },
+  yes: { say: 'Nice! Can you see all your numbers in one place?', mood: 'charts', chips: [{ label: 'Show me', to: '#portal' }, { label: 'Talk to the team', go: 'lead' }] },
+  none: { say: 'Perfect timing. Watch me build one.', mood: 'wink', chips: [{ label: 'Show me', to: '#try' }, { label: 'Talk to the team', go: 'lead' }] },
+  lead: { say: "Leave your info. It's free.", mood: 'happy', chips: [] },
+  done: { say: "Done! We'll reach out soon.", mood: 'love', chips: [{ label: 'Look around', to: '#inside' }] },
 };
 
 export default function PrimoHero({ onStep }: { onStep?: (n: number) => void }) {
@@ -137,17 +137,7 @@ export default function PrimoHero({ onStep }: { onStep?: (n: number) => void }) 
   return (
     <section className="ph" aria-label="Meet Primo">
       <div className="ph-wrap">
-        <div className="ph-copy">
-          <div className="ph-found"><span className="dot" /> Built to be found on Google, ChatGPT and Gemini</div>
-          <h1 className="sw-h1 ph-h1">Not a website.<br />A <span className="grad">Super Website.</span></h1>
-          <p className="ph-lede">An AI-powered website that brings you customers, answers them 24/7 and shows you every number. And it comes with an agent like me.</p>
-          <div className="ph-btns">
-            <button className="btn btn-primary" onClick={() => pick({ label: 'Hero button', go: 'lead' })}>Get my Super Website</button>
-            <a className="btn btn-ghost" href="#try">See one built in 6 seconds</a>
-          </div>
-          <p className="ph-proof">Built by the team behind <b>El Toro Law</b>, <b>Torque Performance</b>, <b>Brenda Jazmín</b></p>
-        </div>
-
+        <h1 className="sr-only">Super Websites: AI-powered websites with an AI agent inside, by Primo Studio in El Paso</h1>
         <div className="ph-stage" ref={stage}>
           <div className="ph-bubble glass">
             <p className="ph-say">{typed}<span className={`ph-caret ${doneTyping ? 'off' : ''}`} /></p>
@@ -158,13 +148,12 @@ export default function PrimoHero({ onStep }: { onStep?: (n: number) => void }) 
               <form className="ph-form" onSubmit={submit}>
                 <input placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-label="Your name" />
                 <input placeholder="Phone or email" value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} aria-label="Phone or email" />
-                <input placeholder="Business (optional)" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} aria-label="Business" />
-                {err && <small className="ph-err">{err}</small>}
-                <button className="btn btn-primary" type="submit">Plan my Super Website →</button>
+                                {err && <small className="ph-err">{err}</small>}
+                <button className="btn btn-primary" type="submit">Send →</button>
               </form>
             )}
             <form className="ph-ask" onSubmit={sendAsk}>
-              <input value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Or ask me anything…" aria-label="Ask Primo" maxLength={600} />
+              <input value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Ask me anything…" aria-label="Ask Primo" maxLength={600} />
               <button type="submit" aria-label="Send">↑</button>
             </form>
           </div>
