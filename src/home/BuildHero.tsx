@@ -15,23 +15,32 @@ const PROOF = ['El Toro Law', 'Torque Performance', 'Brenda Jazmín'];
 
 export default function BuildHero({ onOpen, onStep }: { onOpen: () => void; onStep?: (n: number) => void }) {
   const wrap = useRef<HTMLElement>(null);
-  // n = how many pieces are built. Plays by itself on load, no scrolling needed.
-  const [n, setN] = useState(0);
-  const [done, setDone] = useState(false);
+  // n = how many pieces are built. Driven by scroll, but short: one small
+  // scroll per piece, about a screen and a half in total.
+  const [p, setP] = useState(0);
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finish = () => { setN(STEPS.length); setDone(true); };
-    if (reduce || window.scrollY > 40) { finish(); return; }
-    const timers: number[] = [];
-    const ASK = 2600, EACH = 620;
-    STEPS.forEach((_, i) => timers.push(window.setTimeout(() => setN(i + 1), ASK + i * EACH)));
-    timers.push(window.setTimeout(() => setDone(true), ASK + STEPS.length * EACH + 1400));
-    // if they scroll down, show everything right away
-    const onScroll = () => { if (window.scrollY > 40) { timers.forEach(clearTimeout); finish(); window.removeEventListener('scroll', onScroll); } };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { timers.forEach(clearTimeout); window.removeEventListener('scroll', onScroll); };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setP(1); return; }
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const el = wrap.current;
+      if (!el) return;
+      const total = el.offsetHeight - window.innerHeight;
+      const y = -el.getBoundingClientRect().top;
+      const v = Math.min(1, Math.max(0, total > 0 ? y / total : 1));
+      setP((old) => (Math.abs(old - v) > 0.004 ? v : old));
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(read); };
+    read();
+    window.addEventListener('scroll', go, { passive: true });
+    window.addEventListener('resize', go);
+    return () => { window.removeEventListener('scroll', go); window.removeEventListener('resize', go); cancelAnimationFrame(raf); };
   }, []);
+
+  const START = 0.06, END = 0.8;
+  const n = p < START ? 0 : Math.min(STEPS.length, Math.floor(((p - START) / (END - START)) * STEPS.length) + 1);
+  const done = p >= 0.9;
 
   useEffect(() => {
     onStep?.(n);
@@ -56,7 +65,8 @@ export default function BuildHero({ onOpen, onStep }: { onOpen: () => void; onSt
       <div className="bh-pin">
         <div className="bh-ask" aria-hidden={n > 0}>
           <h1 className="sw-h1 bh-h1">Your website looks great.<br />So why isn't it bringing you <span className="grad">customers?</span></h1>
-          <p className="bh-sub">It's probably missing a few things. Watch.</p>
+          <p className="bh-sub">It's probably missing a few things.</p>
+          <div className="bh-hint"><span /> Scroll. We'll add them.</div>
         </div>
 
         <div className="bh-hero">
