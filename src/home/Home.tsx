@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import BuilderDemo, { EXAMPLES } from './BuilderDemo';
 import BuildHero from './BuildHero';
 import NadimVideos from './NadimVideos';
+import useReveal from './useReveal';
 import { SCREENS } from './StoryScreens';
 import LeadForm from './LeadForm';
 import './home.css';
@@ -124,6 +125,7 @@ export default function Home() {
   const [built, setBuilt] = useState(false);
   const [modal, setModal] = useState<null | { entry: string; biz: string }>(null);
   const [heroStep, setHeroStep] = useState(0);
+  useReveal();
   const placeholder = useTypewriter(EXAMPLES, input === '');
 
   const build = (value?: string) => {
@@ -208,14 +210,6 @@ export default function Home() {
             </motion.div>
           )}
         </AnimatePresence>
-      </section>
-
-      {/* confianza */}
-      <section className="sw-trust sw-wrap">
-        <p>Built by the team behind</p>
-        <div className="sw-trust-row">
-          {WORK.map((w) => <a key={w.slug} href={`/case-studies/${w.slug}`} className="glass">{w.t}</a>)}
-        </div>
       </section>
 
       {/* problema vs solución */}

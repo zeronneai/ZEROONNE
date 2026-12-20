@@ -80,8 +80,8 @@ function Found() {
       </motion.div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 'auto' }}>
         {['Google', 'ChatGPT', 'Gemini', 'Perplexity'].map((s, i) => (
-          <motion.div key={s} initial={{ opacity: 0, scale: .95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9 + i * 0.15 }} style={{ ...card, display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 800, fontSize: 14 }}>
-            {s}<span style={{ color: '#8bbe6e' }}>● Found</span>
+          <motion.div key={s} initial={{ opacity: 0, scale: .95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9 + i * 0.15 }} style={{ ...card, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, fontWeight: 800, fontSize: 13 }}>
+            {s}<span style={{ color: '#8bbe6e', whiteSpace: 'nowrap', fontSize: 12 }}>● Found</span>
           </motion.div>
         ))}
       </div>
