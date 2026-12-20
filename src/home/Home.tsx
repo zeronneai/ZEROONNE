@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import BuilderDemo, { EXAMPLES } from './BuilderDemo';
 import BuildHero from './BuildHero';
+import PrimoHero from './PrimoHero';
 import NadimVideos from './NadimVideos';
 import useReveal from './useReveal';
 import DataFlow from './DataFlow';
@@ -126,6 +127,7 @@ export default function Home() {
   const [built, setBuilt] = useState(false);
   const [modal, setModal] = useState<null | { entry: string; biz: string }>(null);
   const [heroStep, setHeroStep] = useState(0);
+  const [bigScreen] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches);
   useReveal();
   const placeholder = useTypewriter(EXAMPLES, input === '');
 
@@ -181,7 +183,7 @@ export default function Home() {
       </div>
 
       {/* hero que se arma con el scroll */}
-      <BuildHero onOpen={() => open('Hero button')} onStep={setHeroStep} />
+      {bigScreen ? <PrimoHero onStep={setHeroStep} /> : <BuildHero onOpen={() => open('Hero button')} onStep={setHeroStep} />}
 
       {/* demo interactivo */}
       <section className="sw-hero sw-try sw-wrap" id="try">

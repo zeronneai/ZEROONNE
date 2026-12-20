@@ -29,6 +29,10 @@ export default function PrimoBot() {
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [offline, setOffline] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [wx, setWx] = useState(0);
+  const [walk, setWalk] = useState<null | { dur: number }>(null);
+  const [dir, setDir] = useState(1);
   const base = useRef<Mood>('idle');
   const hold = useRef(0);
   const idle = useRef(0);
@@ -62,6 +66,15 @@ export default function PrimoBot() {
     const t = window.setTimeout(() => say(home ? "Hi, I'm Primo. Tap me if you have questions." : "Hi! I'm Primo. Need help?"), 600);
     return () => window.clearTimeout(t);
   }, [ready, home, feel, say]);
+
+  // stay out of the way while the big Primo of the desktop hero is visible
+  useEffect(() => {
+    const f = () => setHidden(document.body.dataset.primoHero === 'in');
+    f();
+    const mo = new MutationObserver(f);
+    mo.observe(document.body, { attributes: true, attributeFilter: ['data-primo-hero'] });
+    return () => mo.disconnect();
+  }, []);
 
   // big in the hero, small in the corner once you scroll
   useEffect(() => {
@@ -115,6 +128,42 @@ export default function PrimoBot() {
     return () => io.disconnect();
   }, [ready, pathname, feel, say]);
 
+  // every now and then he takes a walk along the bottom edge of the screen
+  const busyRef = useRef(false);
+  busyRef.current = open || hidden || big || !!bubble || !ready;
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let t = 0;
+    const next = () => {
+      t = window.setTimeout(() => {
+        if (!busyRef.current) {
+          const phone = window.innerWidth < 700;
+          const max = Math.max(0, window.innerWidth * (phone ? 0.55 : 0.75) - 120);
+          setWx((cur) => {
+            const to = cur > max * 0.3 ? 0 : Math.round(max * (0.45 + Math.random() * 0.55));
+            const dur = Math.max(1.6, Math.abs(to - cur) / 95);
+            setDir(to > cur ? -1 : 1);
+            setWalk({ dur });
+            base.current = 'idle';
+            window.setTimeout(() => { setWalk(null); feel('happy', 1400); }, dur * 1000);
+            return to;
+          });
+        }
+        next();
+      }, 14000 + Math.random() * 14000);
+    };
+    next();
+    return () => window.clearTimeout(t);
+  }, [feel]);
+
+  // the big hero Primo can pass a question to this chat
+  const sendRef = useRef<(t: string) => void>(() => {});
+  useEffect(() => {
+    const h = (e: Event) => { setOpen(true); setBubble(''); setWx(0); sendRef.current(String((e as CustomEvent).detail || '')); };
+    window.addEventListener('primo:ask', h);
+    return () => window.removeEventListener('primo:ask', h);
+  }, []);
+
   useEffect(() => { list.current?.scrollTo({ top: 1e6, behavior: 'smooth' }); }, [msgs, busy]);
 
   const send = async (text: string) => {
@@ -137,7 +186,10 @@ export default function PrimoBot() {
     } finally { setBusy(false); }
   };
 
+  sendRef.current = send;
+
   const toggle = () => {
+    setWx(0); setWalk(null);
     setOpen((o) => !o);
     setBubble('');
     feel(open ? 'wink' : 'happy', 1500);
@@ -145,7 +197,7 @@ export default function PrimoBot() {
 
   if (!ready) return null;
   return (
-    <div className={`primo ${big && !open ? 'is-big' : ''} ${open ? 'is-open' : ''}`}>
+    <div className={`primo ${big && !open ? 'is-big' : ''} ${open ? 'is-open' : ''} ${hidden && !open ? 'is-hidden' : ''} ${walk ? 'is-walking' : ''}`} style={{ ['--wx' as string]: `${wx}px`, ['--wdur' as string]: walk ? `${walk.dur}s` : '.5s' }}>
       {open && (
         <div className="primo-chat" role="dialog" aria-label="Chat with Primo">
           <div className="primo-head">
@@ -178,7 +230,7 @@ export default function PrimoBot() {
 
       <button ref={body} className="primo-body" onClick={toggle} aria-label={open ? 'Close Primo chat' : 'Chat with Primo, our AI agent'}>
         <img src="/media/primo/primo.webp" alt="" width="420" height="627" draggable={false} />
-        <span className="primo-screen"><PrimoFace id="pf" mood={mood} look={look} /></span>
+        <span className="primo-screen"><PrimoFace id="pf" mood={walk ? 'idle' : mood} look={walk ? { x: -dir * 14, y: 2 } : look} /></span>
       </button>
     </div>
   );
