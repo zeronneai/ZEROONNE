@@ -7,15 +7,29 @@ const label: React.CSSProperties = { fontSize: 11, fontWeight: 900, letterSpacin
 
 /** 01 Diseñada para convertir */
 function Convert() {
+  const [tried, setTried] = React.useState(false);
+  const openForm = () => window.dispatchEvent(new CustomEvent('primo:open', { detail: 'Story: book button test' }));
+  const tryIt = () => { setTried(true); window.setTimeout(openForm, 1600); };
   return (
     <motion.div {...fade} style={{ height: '100%', display: 'grid', gridTemplateRows: 'auto 1fr auto', gap: 14 }}>
       <div style={label}>Your homepage</div>
       <div style={{ ...card, background: 'linear-gradient(150deg,#fffaf0,#ffe2c7)', color: '#12293a', padding: 22, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <div style={{ fontSize: 30, fontWeight: 900, letterSpacing: '-.03em', lineHeight: 1.05 }}>One page.<br />One clear next step.</div>
         <div style={{ marginTop: 12, fontSize: 14, color: 'rgba(18,41,58,.65)', fontWeight: 600 }}>Built around the action that makes you money.</div>
-        <motion.div animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 1.8, repeat: Infinity }} style={{ marginTop: 20, alignSelf: 'flex-start', background: '#f26419', color: '#fff', borderRadius: 999, padding: '13px 22px', fontWeight: 900, fontSize: 15, boxShadow: '0 14px 30px -10px rgba(242,100,25,.8)' }}>
-          Book your appointment →
-        </motion.div>
+        {!tried ? (
+          <motion.button type="button" onClick={tryIt} animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 1.8, repeat: Infinity }} style={{ marginTop: 20, alignSelf: 'flex-start', border: 0, cursor: 'pointer', background: '#f26419', color: '#fff', borderRadius: 999, padding: '13px 22px', fontWeight: 900, fontSize: 15, boxShadow: '0 14px 30px -10px rgba(242,100,25,.8)' }}>
+            Book your appointment →
+          </motion.button>
+        ) : (
+          <motion.div initial={{ opacity: 0, y: 10, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} style={{ marginTop: 18 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 900, fontSize: 17 }}>
+              <span style={{ width: 28, height: 28, borderRadius: '50%', background: '#8bbe6e', color: '#fff', display: 'grid', placeItems: 'center', fontSize: 15 }}>✓</span>
+              See? It worked.
+            </div>
+            <div style={{ marginTop: 8, fontSize: 14, color: 'rgba(18,41,58,.7)', fontWeight: 600 }}>That's how your customers will feel. Leave your info and we'll build it with your brand.</div>
+            <button type="button" onClick={openForm} style={{ marginTop: 14, border: 0, cursor: 'pointer', background: '#12293a', color: '#fff', borderRadius: 999, padding: '12px 20px', fontWeight: 900, fontSize: 14 }}>Build mine →</button>
+          </motion.div>
+        )}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10 }}>
         {[['Loads fast', '⚡'], ['Mobile first', '📱'], ['Bilingual', 'ES/EN']].map(([t, i]) => (

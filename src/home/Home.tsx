@@ -140,6 +140,12 @@ export default function Home() {
 
   const open = (entry: string, biz = '') => setModal({ entry, biz });
 
+  useEffect(() => {
+    const h = (e: Event) => setModal({ entry: String((e as CustomEvent).detail || 'Button'), biz: '' });
+    window.addEventListener('primo:open', h);
+    return () => window.removeEventListener('primo:open', h);
+  }, []);
+
   return (
     <div className="sw">
       <Helmet>
@@ -351,8 +357,8 @@ export default function Home() {
           <motion.div className="sw-modal-bg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setModal(null)}>
             <motion.div className="sw-modal glass" initial={{ y: 30, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} onClick={(e) => e.stopPropagation()}>
               <button className="sw-x" onClick={() => setModal(null)} aria-label="Close">×</button>
-              <h3>Your Super Website starts here.</h3>
-              <p className="sw-note" style={{ fontSize: 15, margin: '0 0 18px' }}>Tell us a little about your business and we'll reach out with a plan.</p>
+              <h3>{modal.entry.includes('test') ? 'It worked. Now let\'s make it yours.' : 'Your Super Website starts here.'}</h3>
+              <p className="sw-note" style={{ fontSize: 15, margin: '0 0 18px' }}>{modal.entry.includes('test') ? 'Leave your info and we\'ll build that same button, with your brand, for your business.' : 'Tell us a little about your business and we\'ll reach out with a plan.'}</p>
               <LeadForm entryPoint={modal.entry} defaultBusiness={modal.biz} compact />
             </motion.div>
           </motion.div>
