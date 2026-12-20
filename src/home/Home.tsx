@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import BuilderDemo, { EXAMPLES } from './BuilderDemo';
-import ScrollHero from './ScrollHero';
+import BuildHero from './BuildHero';
 import NadimVideos from './NadimVideos';
 import { SCREENS } from './StoryScreens';
 import LeadForm from './LeadForm';
@@ -170,7 +170,7 @@ export default function Home() {
       </div>
 
       {/* hero que se arma con el scroll */}
-      <ScrollHero onOpen={() => open('Scroll hero button')} />
+      <BuildHero onOpen={() => open('Hero: yes, build mine')} />
 
       {/* demo interactivo */}
       <section className="sw-hero sw-try sw-wrap" id="try">
