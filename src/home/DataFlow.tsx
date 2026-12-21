@@ -11,7 +11,7 @@ const SOURCES: Src[] = [
   { id: 'fb', name: 'Facebook', color: '#1877f2', icon: I(<path d="M14.5 7.5H13a2 2 0 0 0-2 2V20M8.5 12.5h6" />) },
   { id: 'gm', name: 'Gmail', color: '#ea4335', icon: I(<><rect x="3.5" y="6" width="17" height="12" rx="2" /><path d="m4 7 8 6 8-6" /></>) },
   { id: 'ga', name: 'Google Analytics', color: '#f9ab00', icon: I(<path d="M6 19v-5M12 19V9M18 19V5" />) },
-  { id: 'sa', name: 'Sales', color: '#2f9e5b', icon: I(<path d="M12 4v16M16 7.5c-.8-1-2.2-1.5-4-1.5-2.2 0-3.5 1-3.5 2.6 0 3.8 7.5 2 7.5 5.9 0 1.6-1.5 2.7-4 2.7-1.9 0-3.4-.6-4.3-1.7" />) },
+  { id: 'sa', name: 'Finances', color: '#2f9e5b', icon: I(<path d="M12 4v16M16 7.5c-.8-1-2.2-1.5-4-1.5-2.2 0-3.5 1-3.5 2.6 0 3.8 7.5 2 7.5 5.9 0 1.6-1.5 2.7-4 2.7-1.9 0-3.4-.6-4.3-1.7" />) },
   { id: 'wt', name: 'Web traffic', color: '#0e9aa7', icon: I(<><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16" /></>) },
   { id: 'ca', name: 'Calls & bookings', color: '#7a5af8', icon: I(<><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></>) },
 ];
@@ -96,7 +96,7 @@ export default function DataFlow({ onOpen }: { onOpen: () => void }) {
         <div className="center">
           <div className="sw-eyebrow">The portal</div>
           <h2 className="sw-h2">Every channel. <span className="grad">One dashboard.</span></h2>
-          <p className="sw-lede df-lede">What makes it Super is the portal behind it. Instagram, TikTok, Facebook, email, Google Analytics, sales and web traffic all flow into one place, and your AI agents read it every day.</p>
+          <p className="sw-lede df-lede">What makes it Super is the portal behind it. Instagram, TikTok, Facebook, email, Google Analytics, finances and web traffic all flow into one place, and your AI agents read it every day.</p>
         </div>
 
         <div ref={box} className={`df-stage ${live ? 'live' : ''}`} style={{ aspectRatio: `${L.W} / ${L.H}` }}>

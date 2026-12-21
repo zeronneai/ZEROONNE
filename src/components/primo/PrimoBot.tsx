@@ -12,6 +12,7 @@ const HELLO: Msg = { role: 'assistant', content: "Hey! I'm Primo, the AI agent i
 // Lines Primo says the first time each section shows up.
 const REACT: { sel: string; mood: Mood; say: string }[] = [
   { sel: '#portal', mood: 'charts', say: 'I read all of this for you, every morning.' },
+  { sel: '#outbound', mood: 'wink', say: 'Train me on your best customers and I go find more.' },
   { sel: '#videos', mood: 'love', say: 'These were made with AI. Fun, right?' },
   { sel: '#start', mood: 'happy', say: 'Want to do this with me instead? Tap me.' },
 ];

@@ -7,6 +7,7 @@ import PrimoHero from './PrimoHero';
 import NadimVideos from './NadimVideos';
 import useReveal from './useReveal';
 import DataFlow from './DataFlow';
+import Outbound from './Outbound';
 import { SCREENS } from './StoryScreens';
 import LeadForm from './LeadForm';
 import './home.css';
@@ -172,6 +173,7 @@ export default function Home() {
           <nav className="sw-links">
             <a href="#inside">What's inside</a>
             <a href="#portal">Portal</a>
+            <a href="#outbound">Outbound</a>
             <a href="#videos">Videos</a>
             <a href="#upgrades">Upgrades</a>
             <a href="#work">Work</a>
@@ -242,6 +244,8 @@ export default function Home() {
       <Story />
 
       <DataFlow onOpen={() => open('Portal section button')} />
+
+      <Outbound onOpen={() => open('Outbound section button')} />
 
       <NadimVideos onOpen={() => open('Videos section button')} />
 
